@@ -420,7 +420,7 @@ function importProviderServices(provider, list, rateMultiplier = 1) {
   }
 
   for (const raw of list) {
-    const providerServiceId = String(raw && raw.service ?? "").trim();
+    const providerServiceId = String((raw && raw.service) ?? "").trim();
     const label = providerServiceId || "(missing ID)";
     try {
       if (!providerServiceId) throw new Error("Provider service ID is missing");
